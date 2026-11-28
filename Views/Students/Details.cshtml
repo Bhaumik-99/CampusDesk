@@ -1,0 +1,11 @@
+@model Student
+@{ ViewData["Title"] = "Student details"; }
+<p class="eyebrow">DIRECTORY / STUDENT PROFILE</p>
+<section class="page-heading"><div><h1>@Model.FullName</h1><p class="muted">Admission number: @Model.AdmissionNumber</p></div><a class="button primary" asp-action="Edit" asp-route-id="@Model.Id">Edit record</a></section>
+<section class="panel details-grid">
+    <div><span>Course</span><strong>@Model.Course</strong></div><div><span>Semester</span><strong>@Model.Semester</strong></div>
+    <div><span>Email</span><strong>@(Model.Email ?? "—")</strong></div><div><span>Phone</span><strong>@(Model.Phone ?? "—")</strong></div>
+    <div><span>Date of birth</span><strong>@(Model.DateOfBirth?.ToString("dd MMM yyyy") ?? "—")</strong></div>
+    <div><span>Added</span><strong>@Model.CreatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</strong></div>
+</section>
+<a class="back-link" asp-action="Index">← Back to students</a>
