@@ -1,0 +1,42 @@
+@model IReadOnlyList<Student>
+@{
+    ViewData["Title"] = "Students";
+}
+<section class="page-heading">
+    <div><p class="eyebrow">CAMPUSDESK / DIRECTORY</p><h1>Student management</h1><p class="muted">Manage student records from one place.</p></div>
+    <a class="button primary" asp-action="Create">＋ Add student</a>
+</section>
+<section class="stats">
+    <article class="stat"><span>Total students</span><strong>@ViewData["TotalStudents"]</strong></article>
+    <article class="stat"><span>Courses represented</span><strong>@ViewData["Courses"]</strong></article>
+    <article class="stat"><span>Added in last 30 days</span><strong>@ViewData["RecentStudents"]</strong></article>
+</section>
+<section class="panel">
+    <form method="get" asp-action="Index" class="search-row">
+        <input name="q" value="@ViewData["Query"]" placeholder="Search name, admission number or email..." />
+        <button class="button secondary" type="submit">Search</button>
+        @if (ViewData["Query"] is string q && !string.IsNullOrEmpty(q)) { <a class="button ghost" asp-action="Index">Clear</a> }
+    </form>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Student</th><th>Admission no.</th><th>Course</th><th>Semester</th><th>Contact</th><th></th></tr></thead>
+            <tbody>
+            @if (!Model.Any()) {
+                <tr><td colspan="6" class="empty">No students found. Add your first student to get started.</td></tr>
+            }
+            @foreach (var student in Model) {
+                <tr>
+                    <td><strong>@student.FullName</strong><small>@student.Email</small></td>
+                    <td><span class="code">@student.AdmissionNumber</span></td>
+                    <td>@student.Course</td><td>@student.Semester</td><td>@student.Phone</td>
+                    <td class="actions">
+                        <a asp-action="Details" asp-route-id="@student.Id">View</a>
+                        <a asp-action="Edit" asp-route-id="@student.Id">Edit</a>
+                        <a class="danger-link" asp-action="Delete" asp-route-id="@student.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
