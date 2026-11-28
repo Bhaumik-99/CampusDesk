@@ -1,0 +1,9 @@
+@model Student
+@{ ViewData["Title"] = "Delete student"; }
+<p class="eyebrow">DIRECTORY / REMOVE RECORD</p><h1>Delete student?</h1>
+<section class="panel form-panel">
+    <p>You are about to delete <strong>@Model.FullName</strong> (@Model.AdmissionNumber). This action cannot be undone.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <div class="form-actions"><a class="button ghost" asp-action="Index">Cancel</a><button class="button danger" type="submit">Delete student</button></div>
+    </form>
+</section>
