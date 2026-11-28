@@ -126,7 +126,7 @@ public sealed class StudentsController(ApplicationDbContext db) : Controller
     public async Task<IActionResult> ExportCsv()
     {
         var students = await db.Students.AsNoTracking().OrderBy(s => s.LastName).ToListAsync();
-        static string Csv(string? value) => """ + (value ?? "").Replace(""", """") + """;
+        static string Csv(string? value) => "\"" + (value ?? "").Replace("\"", "\"\"") + "\"";
         var lines = new List<string> { "AdmissionNumber,FirstName,LastName,Email,Phone,Course,Semester" };
         lines.AddRange(students.Select(s => string.Join(",", new[]
         {
