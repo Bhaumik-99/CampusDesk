@@ -17,6 +17,7 @@ A portfolio project demonstrating an ASP.NET Core MVC application with C#, Entit
 - Entity Framework Core 10
 - SQLite
 - Razor Views, HTML5, CSS3, JavaScript
+- GitHub Actions build workflow
 
 ## Prerequisites
 - .NET 10 SDK
@@ -32,25 +33,28 @@ Open the HTTPS URL printed by the app. The SQLite database is created automatica
 
 ## Project structure
 ```
-CampusDesk/
+.
+├── .github/workflows/dotnet.yml
 ├── Controllers/
+│   ├── HomeController.cs
 │   └── StudentsController.cs
 ├── Data/
 │   └── ApplicationDbContext.cs
 ├── Models/
 │   └── Student.cs
+├── Properties/
+│   └── launchSettings.json
 ├── Views/
+│   ├── Home/
 │   ├── Shared/
 │   └── Students/
 ├── wwwroot/
 │   ├── css/site.css
 │   └── js/site.js
-├── Properties/
-│   └── launchSettings.json
+├── CampusDesk.csproj
 ├── Program.cs
-├── appsettings.json
-└── CampusDesk.csproj
+└── appsettings.json
 ```
 
 ## Notes
-This is a learning/portfolio application, not a production-ready student information system. Before production use, add authentication and authorization, CSRF review, audit logging, backups, stronger operational controls, and a proper migration/backup strategy. Run and test the application locally before presenting it as completed project experience.
+This is a learning/portfolio application, not a production-ready student information system. Before production use, add authentication and authorization, audit logging, backups, stronger operational controls, and a proper migration/backup strategy. Run and test the application locally before presenting it as completed project experience.
