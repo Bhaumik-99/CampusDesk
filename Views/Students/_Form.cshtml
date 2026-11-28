@@ -1,0 +1,12 @@
+@model Student
+<div asp-validation-summary="ModelOnly" class="validation"></div>
+<div class="form-grid">
+    <div class="field"><label asp-for="AdmissionNumber"></label><input asp-for="AdmissionNumber" /><span asp-validation-for="AdmissionNumber"></span></div>
+    <div class="field"><label asp-for="FirstName"></label><input asp-for="FirstName" /><span asp-validation-for="FirstName"></span></div>
+    <div class="field"><label asp-for="LastName"></label><input asp-for="LastName" /><span asp-validation-for="LastName"></span></div>
+    <div class="field"><label asp-for="Email"></label><input asp-for="Email" /><span asp-validation-for="Email"></span></div>
+    <div class="field"><label asp-for="Phone"></label><input asp-for="Phone" /><span asp-validation-for="Phone"></span></div>
+    <div class="field"><label asp-for="Course"></label><input asp-for="Course" /><span asp-validation-for="Course"></span></div>
+    <div class="field"><label asp-for="Semester"></label><input asp-for="Semester" type="number" min="1" max="12" /><span asp-validation-for="Semester"></span></div>
+    <div class="field"><label asp-for="DateOfBirth"></label><input asp-for="DateOfBirth" type="date" /><span asp-validation-for="DateOfBirth"></span></div>
+</div>
