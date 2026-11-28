@@ -1,0 +1,14 @@
+@model string
+@{
+    ViewData["Title"] = "Error";
+}
+<section class="panel form-panel">
+    <p class="eyebrow">CAMPUSDESK / ERROR</p>
+    <h1>Something went wrong</h1>
+    <p class="muted">The request could not be completed. Please return to the student directory and try again.</p>
+    @if (!string.IsNullOrWhiteSpace(Model))
+    {
+        <p class="muted">Request ID: <span class="code">@Model</span></p>
+    }
+    <div class="form-actions"><a class="button primary" asp-controller="Students" asp-action="Index">Back to students</a></div>
+</section>
