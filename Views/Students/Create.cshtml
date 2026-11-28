@@ -1,0 +1,10 @@
+@model Student
+@{ ViewData["Title"] = "Add student"; }
+<p class="eyebrow">DIRECTORY / NEW RECORD</p><h1>Add student</h1>
+<section class="panel form-panel">
+    <form asp-action="Create" method="post">
+        <partial name="_Form" model="Model" />
+        <div class="form-actions"><a class="button ghost" asp-action="Index">Cancel</a><button class="button primary" type="submit">Save student</button></div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
